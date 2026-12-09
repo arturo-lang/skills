@@ -3,7 +3,7 @@ metadata:
   arturo-version: 0.10.0
   review-date: 2026-10-29
   sources:
-    - https://arturo-lang.io/documentation/library/sockets
+    - https://arturo-lang.io/documentation/library/messaging
     - https://arturo-lang.io/llms.txt
 ---
 
@@ -13,4 +13,4 @@ Use for TCP or UDP transport rather than HTTP abstractions. Socket examples requ
 
 Examples are independent fragments with prepared sockets and a peer; `client` and `server` are caller-supplied handles. Receive/accept can block.
 
-For unknown function names, use [the sockets module](https://arturo-lang.io/documentation/library/sockets).
+For unknown function names, use [the messaging module](https://arturo-lang.io/documentation/library/messaging).

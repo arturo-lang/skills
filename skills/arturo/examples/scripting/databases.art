@@ -1,5 +1,5 @@
 runDatabaseWorkflow: $[forceFailure? :logical lifecycle :dictionary][
-    db: open.sqlite ":memory:"
+    db: connect.sqlite ":memory:"
     failure: try [
         ensure -> database? db
         query db "CREATE TABLE people (name TEXT UNIQUE)"
@@ -12,7 +12,7 @@ runDatabaseWorkflow: $[forceFailure? :logical lifecycle :dictionary][
         ; This duplicate escapes the action instead of being caught by throws?.
         if forceFailure? -> query.with: ["Ada"] db "INSERT INTO people VALUES (?)"
     ]
-    close db
+    disconnect db
     ; Record only a completed close, before propagating any action failure.
     lifecycle\closed: lifecycle\closed + 1
     if error? failure -> throw to :string failure
